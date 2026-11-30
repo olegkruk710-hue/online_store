@@ -70,6 +70,7 @@ searchInput.addEventListener("input", function() {
 
 productContainer.addEventListener("click", async function(event) {
     if (event.target.tagName !== "BUTTON") return;
+    let favorites;
     const button = event.target
     const id = button.dataset.id;
     const product = products.find(function(p) {
@@ -85,7 +86,8 @@ productContainer.addEventListener("click", async function(event) {
         }
     } else if (button.classList.contains("add-toFavorite")) {
         if(product) {
-            await addToFavorite(product);    
+            favorites = await getFavorites();
+            await addToFavorite(product, favorites);    
         }
     }
 });

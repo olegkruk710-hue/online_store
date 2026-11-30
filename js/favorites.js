@@ -1,11 +1,12 @@
 import { updateData, getData } from "./api.js";
 
-let favorites = [];
+// let favorites = [];
 
 export async function getFavorites() {
     try {
     const data = await getData("carts/1");
-    favorites = data.favorites;
+    let favorites = data.favorites;
+    console.log(favorites);
     return favorites;
     } catch(error) {
         console.log(error.message);
@@ -24,7 +25,7 @@ export async function saveFavorite(cart) {
     }
 }
 
-export async function addToFavorite(product) {
+export async function addToFavorite(product, favorites) {
     const existProduct = favorites.find(function (p) {
         return product.title === p.title;
     });
